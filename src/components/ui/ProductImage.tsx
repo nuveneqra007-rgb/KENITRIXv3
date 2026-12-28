@@ -2,8 +2,6 @@
 
 import { useState } from 'react';
 
-const WHITE_STUDIO_BG = new Set(['/images/real/nordic-omega3.jpg']);
-
 interface ProductImageProps {
   src: string;
   alt: string;
@@ -23,8 +21,8 @@ export function ProductImage({
   priority = false,
   onDarkSurface = false,
 }: ProductImageProps) {
+  void onDarkSurface;
   const [failed, setFailed] = useState(false);
-  const needsMultiply = WHITE_STUDIO_BG.has(src) && !onDarkSurface;
 
   if (failed || !src) {
     return (
@@ -47,9 +45,7 @@ export function ProductImage({
         loading={priority ? 'eager' : 'lazy'}
         decoding={priority ? 'sync' : 'async'}
         onError={() => setFailed(true)}
-        className={`h-full w-full object-contain object-center select-none ${
-          needsMultiply ? 'mix-blend-multiply' : ''
-        } ${imgClassName}`}
+        className={`h-full w-full object-contain object-center select-none ${imgClassName}`}
       />
     </div>
   );

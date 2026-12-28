@@ -67,8 +67,8 @@ export const PRODUCTS: Product[] = [
     keyMetricValue: '5,000 mg',
     shortDescription:
       'La creatina monohidratada de referencia mundial. Polvo micronizado de rápida disolución para fuerza explosiva, potencia y volumen celular.',
-    image: '/images/real/on-creatine.png',
-    cutoutImage: '/images/runway/on-creatine.webp',
+    image: '/images/real/on-creatine-clean.webp',
+    cutoutImage: '/images/real/on-creatine-clean.webp',
     servingSize: '5 g (1 cucharadita colmada)',
     servingGrams: 5,
     usageProtocol:
@@ -118,8 +118,8 @@ export const PRODUCTS: Product[] = [
     keyMetricValue: '5,000 mg',
     shortDescription:
       'Creatina monohidratada micronizada probada por cromatografía HPLC sin sabor ni rellenos. Pensada para progresión real en levantamientos compuestos.',
-    image: '/images/real/muscletech-creatine.webp',
-    cutoutImage: '/images/runway/muscletech-creatine.webp',
+    image: '/images/real/muscletech-creatine-clean.webp',
+    cutoutImage: '/images/real/muscletech-creatine-clean.webp',
     servingSize: '5 g (1 scoop)',
     servingGrams: 5,
     usageProtocol:
@@ -167,8 +167,8 @@ export const PRODUCTS: Product[] = [
     keyMetricValue: 'Creapure® DE',
     shortDescription:
       'Creatina monohidratada con materia prima alemana Creapure® auditada contra sustancias prohibidas. Disolución limpia y alta tolerancia digestiva.',
-    image: '/images/runway/dymatize-creatine.webp',
-    cutoutImage: '/images/runway/dymatize-creatine.webp',
+    image: '/images/real/dymatize-creatine-clean.webp',
+    cutoutImage: '/images/real/dymatize-creatine-clean.webp',
     servingSize: '3.4 g – 5 g diarios',
     servingGrams: 3.4,
     usageProtocol:
@@ -218,7 +218,8 @@ export const PRODUCTS: Product[] = [
     keyMetricValue: '24 g',
     shortDescription:
       'La proteína whey estándar de oro a nivel mundial. Aislado como primer ingrediente, mezcla instantánea y absorción rápida post-entrenamiento.',
-    image: '/images/real/on-gold-whey.png',
+    image: '/images/real/on-gold-whey-clean.webp',
+    cutoutImage: '/images/real/on-gold-whey-clean.webp',
     servingSize: '31 g (1 scoop)',
     servingGrams: 31,
     usageProtocol:
@@ -596,7 +597,8 @@ export const PRODUCTS: Product[] = [
     keyMetricValue: '1,280 mg',
     shortDescription:
       'Omega-3 en forma triglicérida de alta concentración. Ayuda a controlar la inflamación post-entreno, proteger articulaciones y sostener la salud cardiovascular.',
-    image: '/images/real/nordic-omega3.jpg',
+    image: '/images/real/nordic-omega3-clean.webp',
+    cutoutImage: '/images/real/nordic-omega3-clean.webp',
     servingSize: '2 cápsulas blandas (softgels)',
     servingGrams: 2,
     usageProtocol:
