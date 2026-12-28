@@ -29,7 +29,7 @@ export function ProductImage({
   if (failed || !src) {
     return (
       <div
-        className={`flex items-center justify-center bg-[#EAE6DF] text-xs font-mono uppercase tracking-wider text-[#57534E] select-none ${className}`}
+        className={`flex items-center justify-center bg-[#F1F1EC] text-xs font-medium uppercase tracking-wider text-[#5A5A56] select-none ${className}`}
         role="img"
         aria-label={alt}
       >

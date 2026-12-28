@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import { CatalogClient } from '@/components/catalog/CatalogClient';
-import { BRANDS } from '@/data/products';
-import type { CatalogFilter, GoalTag } from '@/types/store';
+import type { CatalogFilter } from '@/types/store';
 
 export const metadata: Metadata = {
   title: 'Catálogo de Suplementos Originales',
   description:
-    'Explora 12 fórmulas originales de Optimum Nutrition, Dymatize, MuscleTech, Isopure, Ghost, Cellucor, NOW y Nordic Naturals con filtros técnicos y comparador lado a lado.',
+    'Explora 12 fórmulas originales de Optimum Nutrition, Dymatize, MuscleTech, Isopure, Ghost, Cellucor, NOW y Nordic Naturals con comparador por porción.',
 };
 
 const VALID_CATEGORIES = new Set<CatalogFilter>([
@@ -17,18 +16,9 @@ const VALID_CATEGORIES = new Set<CatalogFilter>([
   'Recuperación',
 ]);
 
-const VALID_GOALS = new Set<GoalTag>([
-  'fuerza',
-  'masa-definicion',
-  'energia-foco',
-  'sueno-recuperacion',
-]);
-
 interface CatalogPageProps {
   searchParams: Promise<{
     categoria?: string;
-    objetivo?: string;
-    marca?: string;
   }>;
 }
 
@@ -40,21 +30,14 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
       ? (sp.categoria as CatalogFilter)
       : 'Todos';
 
-  const initialGoal: GoalTag | 'all' =
-    sp.objetivo && VALID_GOALS.has(sp.objetivo as GoalTag)
-      ? (sp.objetivo as GoalTag)
-      : 'all';
-
-  const initialBrand =
-    sp.marca && (BRANDS as readonly string[]).includes(sp.marca)
-      ? sp.marca
-      : 'all';
-
   return (
-    <CatalogClient
-      initialCategory={initialCategory}
-      initialGoal={initialGoal}
-      initialBrand={initialBrand}
-    />
+    <section className="bg-[#FBFBF9] py-10 sm:py-14">
+      <div className="kx-wrap">
+        <h1 className="mb-8 font-display text-[clamp(2rem,4vw,3rem)] leading-[1] font-bold tracking-[-0.035em] text-[#0E0E0E]">
+          Catálogo
+        </h1>
+        <CatalogClient initialCategory={initialCategory} />
+      </div>
+    </section>
   );
 }

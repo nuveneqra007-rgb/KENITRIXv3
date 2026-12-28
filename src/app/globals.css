@@ -1,37 +1,30 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
-  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-display: var(--font-dm-sans), "DM Sans", -apple-system, sans-serif;
+  --font-sans: var(--font-inter), "Inter", -apple-system, sans-serif;
 }
 
 :root {
-  --bg-canvas: #f4f2ee;
-  --bg-surface: #ffffff;
-  --bg-stage: #eae6df;
-  --bg-obsidian: #111214;
-  --bg-obsidian-2: #191b1f;
-  --border-hairline: #ddd8ce;
-  --border-strong: #c4bdb1;
-  --border-obsidian: #272a30;
-  --ink-primary: #121211;
-  --ink-secondary: #57534e;
-  --ink-muted: #78716c;
-  --accent: #a81d27;
-  --accent-hover: #87151e;
-  --status-verified: #157347;
-  --status-warn: #b45309;
+  --bg-canvas: #FBFBF9;
+  --bg-surface: #FFFFFF;
+  --bg-stage: #F1F1EC;
+  --border-hairline: #E6E6E0;
+  --border-strong: #CECEC6;
+  --ink-primary: #0E0E0E;
+  --ink-secondary: #5A5A56;
+  --ink-muted: #8B8B85;
+  --accent: #0E0E0E;
+  --accent-hover: #262624;
 
-  /* Emil Kowalski custom easing curves */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 76px;
   color-scheme: light;
 }
 
@@ -58,7 +51,7 @@ h3,
 
 ::selection {
   background-color: var(--accent);
-  color: #ffffff;
+  color: #FFFFFF;
 }
 
 :focus-visible {
@@ -66,19 +59,19 @@ h3,
   outline-offset: 2px;
 }
 
-/* Custom precision scrollbar */
+/* Precision monochrome scrollbar */
 ::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #ece8e0;
+  background: #F1F1EC;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c4bdb1;
-  border: 2px solid #ece8e0;
+  background: #CECEC6;
+  border: 2px solid #F1F1EC;
   border-radius: 2px;
 }
 
@@ -86,7 +79,7 @@ h3,
   background: var(--accent);
 }
 
-/* Single aligned content container across all routes (equal edges rule) */
+/* Single aligned content container across all routes */
 .kx-wrap {
   width: 100%;
   max-width: 1320px;
@@ -106,41 +99,45 @@ h3,
   }
 }
 
-/* Tactile press feedback (emil-design-eng: 160ms ease-out + scale 0.97) */
+/* Tactile press feedback */
 .kx-press {
   transition:
     transform 160ms var(--ease-out),
     background-color 160ms ease,
     border-color 160ms ease,
-    color 160ms ease;
+    color 160ms ease,
+    opacity 160ms ease;
 }
 
 .kx-press:active:not(:disabled) {
   transform: scale(0.97);
 }
 
-/* Hover micro-interactions gated to fine pointers only (no sticky hover on touch) */
-.kx-card-interactive {
-  transition:
-    transform 220ms var(--ease-out),
-    border-color 180ms ease,
-    box-shadow 240ms var(--ease-out);
+/* Anti-flicker catalog card hover: container stays still, border shifts to #0E0E0E, bottle lifts -3px */
+.kx-card-monochrome {
+  transition: border-color 180ms ease;
+}
+
+.kx-bottle-lift {
+  transition: transform 240ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .kx-card-interactive:hover {
-    transform: translate3d(0, -2px, 0);
-    border-color: var(--border-strong);
-    box-shadow: 0 16px 32px -20px rgba(18, 18, 17, 0.22);
+  .kx-card-monochrome:hover {
+    border-color: #0E0E0E;
   }
 
-  .kx-card-interactive:hover .kx-product-zoom {
-    transform: scale(1.03);
+  .kx-card-monochrome:hover .kx-bottle-lift {
+    transform: translate3d(0, -3px, 0);
   }
-}
 
-.kx-product-zoom {
-  transition: transform 280ms var(--ease-out);
+  .kx-hero-bottle-hover {
+    transition: transform 240ms var(--ease-out);
+  }
+
+  .kx-hero-bottle-hover:hover {
+    transform: translate3d(0, -6px, 0);
+  }
 }
 
 /* Architectural link underline draw */
@@ -172,11 +169,29 @@ h3,
   transform: scaleX(1);
 }
 
-/* Hero entrance once on load (from visible/subtle offset, never scale(0)) */
-@keyframes kx-hero-rise {
+/* Hero Headline Clip Reveal (520ms cubic-bezier(0.22,1,0.36,1)) */
+@keyframes kx-clip-reveal {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.kx-headline-reveal {
+  animation: kx-clip-reveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Apple Family Reveal GPU Animations */
+@keyframes kx-family-center {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
   }
   to {
     opacity: 1;
@@ -184,11 +199,41 @@ h3,
   }
 }
 
-.kx-hero-enter {
-  animation: kx-hero-rise 460ms var(--ease-out) both;
+@keyframes kx-family-left {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-/* Modal / popover entrance from scale(0.95) + opacity 0 */
+@keyframes kx-family-right {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.kx-family-center {
+  animation: kx-family-center 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kx-family-left {
+  animation: kx-family-left 680ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+.kx-family-right {
+  animation: kx-family-right 680ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+/* Modal / popover entrance */
 @keyframes kx-dialog-in {
   from {
     opacity: 0;
@@ -204,105 +249,52 @@ h3,
   animation: kx-dialog-in 200ms var(--ease-out) both;
 }
 
-/* Stage product crossfade with subtle blur bridge (emil-design-eng) */
-@keyframes kx-stage-swap {
-  from {
-    opacity: 0;
-    filter: blur(2px);
-    transform: translate3d(0, 10px, 0) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-.kx-stage-enter {
-  animation: kx-stage-swap 260ms var(--ease-out) both;
-}
-
-/* Smooth accordion disclosure via grid-template-rows */
-.kx-accordion-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 260ms var(--ease-out);
-}
-
-.kx-accordion-panel[data-open="true"] {
-  grid-template-rows: 1fr;
-}
-
-.kx-accordion-inner {
-  overflow: hidden;
-}
-
-/* Precision Swiss calibration ruler tick marks */
-.kx-ruler-ticks {
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.24) 0 1px,
-      transparent 1px 48px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.12) 0 1px,
-      transparent 1px 12px
-    );
-  background-size:
-    100% 10px,
-    100% 5px;
-  background-position: bottom;
-  background-repeat: no-repeat;
-}
-
-.kx-ruler-ticks-light {
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(18, 18, 17, 0.2) 0 1px,
-      transparent 1px 48px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(18, 18, 17, 0.1) 0 1px,
-      transparent 1px 12px
-    );
-  background-size:
-    100% 10px,
-    100% 5px;
-  background-position: bottom;
-  background-repeat: no-repeat;
-}
-
 /* Hide native scrollbar cleanly in horizontal rails */
 .kx-no-scrollbar {
   scrollbar-width: none;
 }
+
 .kx-no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
+/* Respect prefers-reduced-motion: disable translations and Family Reveal, preserve 160ms opacity/color */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .kx-hero-enter,
-  .kx-dialog-enter,
-  .kx-stage-enter {
+  .kx-headline-reveal,
+  .kx-family-center,
+  .kx-family-left,
+  .kx-family-right,
+  .kx-dialog-enter {
     animation: none !important;
     opacity: 1 !important;
-    filter: none !important;
+    clip-path: none !important;
     transform: none !important;
   }
 
-  .kx-press,
-  .kx-card-interactive,
-  .kx-product-zoom,
-  .kx-link-draw::after,
-  .kx-accordion-panel {
-    transition-duration: 0.01ms !important;
+  .kx-bottle-lift,
+  .kx-hero-bottle-hover {
+    transition: opacity 160ms ease, color 160ms ease !important;
+    transform: none !important;
+  }
+
+  .kx-card-monochrome:hover .kx-bottle-lift,
+  .kx-hero-bottle-hover:hover {
+    transform: none !important;
+  }
+
+  .kx-press {
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, opacity 160ms ease !important;
+  }
+
+  .kx-press:active:not(:disabled) {
+    transform: none !important;
+  }
+
+  .kx-link-draw::after {
+    transition: opacity 160ms ease !important;
   }
 }
