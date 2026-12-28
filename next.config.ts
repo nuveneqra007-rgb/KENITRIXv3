@@ -25,7 +25,6 @@ const nextConfig: NextConfig = {
             value: "max-age=63072000; includeSubDomains; preload",
           },
           { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "DENY" },
           {
             key: "Referrer-Policy",
             value: "strict-origin-when-cross-origin",
@@ -41,7 +40,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: "Cross-Origin-Resource-Policy",
-            value: "same-origin",
+            value: "cross-origin",
           },
           {
             key: "Content-Security-Policy",
@@ -57,7 +56,7 @@ const nextConfig: NextConfig = {
                 ? "connect-src 'self'"
                 : "connect-src 'self' http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*",
               "object-src 'none'",
-              "frame-ancestors 'none'",
+              "frame-ancestors *",
               "base-uri 'self'",
               "form-action 'self'",
               ...(isProd ? ["upgrade-insecure-requests"] : []),
