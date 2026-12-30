@@ -36,7 +36,10 @@ export const metadata: Metadata = {
     'Suplementos deportivos originales de marcas líderes en República Dominicana. Creatinas, proteínas aisladas, pre-entrenos y recuperación con entrega en 24–48 h.',
   manifest: '/manifest.webmanifest',
   icons: {
-    icon: '/icon-192.png',
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
     apple: '/apple-touch-icon.png',
   },
   openGraph: {

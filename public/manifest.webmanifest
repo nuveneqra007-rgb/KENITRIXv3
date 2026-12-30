@@ -4,8 +4,8 @@
   "description": "Tienda flagship multi-marca de suplementación deportiva 100 % original en República Dominicana. Creatina, proteína, pre-entreno y recuperación con protocolo personalizado.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F4F2EE",
-  "theme_color": "#111214",
+  "background_color": "#EFEBE3",
+  "theme_color": "#0E0E0E",
   "icons": [
     {
       "src": "/icon-192.png",
